@@ -13,7 +13,7 @@ NHS is a http-server implemented using [Netty framework](http://netty.io/). It h
 * the log info about the last 16 processed requests in a table form with columns: source IP, URI, timestamp, bytes sent, bytes received, speed(bytes/sec).  
  
 # Project structure
-NHS consists of four packages. The following table gives their brief description:
+NHS consists of four packages. The following table gives their brief description:  
 
 | Package name                                   | Description                                       
 |------------------------------------------------|---------------------------------------------------
@@ -23,5 +23,14 @@ NHS consists of four packages. The following table gives their brief description
 | `com.stolser.nettyserver.server.handlers`      | Server handlers that contain business logic
 
 # Description of the API
+## Package `com.stolser.nettyserver`
+Contains only one class `ServerStarter` which creates an instance of the `NettyHttpServer` class using a builder. During creation a user can specify a port number, a name of the file for storing statistics data and transport. Default values for these parameters are the following:  
+
+| Parameter       | Default value                                       
+|-----------------|---------------------------------------------------
+| `port number`   | 8080
+| `file name`     | "statistics.data"
+| `transport`     | `NioServerSocketChannel.class`
+
 
 # Benchmark tests
