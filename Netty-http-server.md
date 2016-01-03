@@ -88,4 +88,19 @@ Contains a business logic. It analyses the request's uri and depending on it can
 This handler does not change specified parameter <url> for the page "status" in any way. So, it should be full correct http address, like: "http://docs.oracle.com/javase/8/docs/api/index.html". Without a schema specified a request will be redirected to a page on this server. 
 ## Class `FullDataCollector`
 In order to get all necessary data this handler access instances of other handlers through pipeline. 
+
 # Benchmark tests
+Test results for the command `ab.exe -c 100 -n 10000 localhost:8080/status` for different number of utilized threads:
+
+| # | Number of threads | Time taken for tests (seconds)
+|---|-------------------|---------------------------------------------------
+| 1 | 328               | 2 034
+| 2 | 416               | 1977
+| 3 | 816               | 2112
+
+Screenshot for tests.  
+## Test number 1
+
+## Test number 2
+
+## Test number 3
