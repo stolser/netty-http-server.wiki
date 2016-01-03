@@ -78,9 +78,10 @@ Contains classes that are used to build a pipeline for the server. Each of them 
 |------------------------------|---------------------------------------------------
 | `RequestDataCollector`       | a first custom inbound handler in the pipeline that collects the main information about a current request. The class is used by `FullDataCollector`
 | `ActiveConnectionsCounter`   | a handler that tracks the number of active (open) connections
-| `MainHttpHandler`            | a handler that contains the main business logic. It analyses a FullHttpRequest object and decides what response should be generated. Depending on the request url its further processing can be redirected to the next handler in the pipeline. 
-| `HelloUriHandler`            | a class that represents a unique connection to the server.
-| `StatusUriHandler`           | a class that represents a complete set of data that is used for generating an html page as a response to the "http://somedomain/status" request. Comprises collections of `IpAddressData` and `ConnectionData` elements and also some extra data
+| `MainHttpHandler`            | a handler that contains the main business logic. It analyses a FullHttpRequest object and decides what response should be generated. Depending on the request url its further processing can be redirected to the next handler in the pipeline
+| `HelloUriHandler`            | a handler that creates a response with the text "Hello World" and schedules its writing to the pipeline with a specified delay
+| `StatusUriHandler`           | a handler that using an `StatisticsDataStorage` instance retrieves statistics data and than generates a response in the form of an html page
+| `FullDataCollector`          | an unbound handler that gathers full statistics data and then persists it
 
-| `FullDataCollector`          | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the StaX API to persist statistics data (under developing)
+
 # Benchmark tests
