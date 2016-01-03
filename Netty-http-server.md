@@ -64,6 +64,22 @@ An entity class that contains info about one connection: source IP address, targ
 Encapsulates the whole data that is displayed on the status page. `FileStatisticsStorage` serializes an instance of this class.
 ### API and implementation details
 `update()` - accepts a `ConnectionData` instance, number of active connections at the current moment and redirect in the String form that can be null;  
-`generateHtmlContent()` - 
-`FileStatisticsStorage`
+`generateHtmlContent()` - returns a complete html page in the String form that is sent as a response of the server.
+## Class `FileStatisticsStorage`
+Implements the `StatisticsDataStorage` interface and uses files and serialization to store data.
+### API and implementation details
+This class retains a static collection that contains instances of this class mapped to a file name. So, there is only one instance of this class for each file that is used to store and retrieve data.
+Methods `retrieveData()` and `persistData(FullStatisticsData data)` are synchronized using a `ReadWriteLock` object.
+
+# Package `com.stolser.nettyserver.server.handlers`
+Contains classes that are used to build a pipeline for the server. Each of them represents a part of business logic. The following is an overview of the package:  
+
+| Type name                    | Description                                       
+|------------------------------|---------------------------------------------------
+| `MainHttpHandler`            | 
+| `HelloUriHandler`            | a class that represents a unique connection to the server.
+| `StatusUriHandler`           | a class that represents a complete set of data that is used for generating an html page as a response to the "http://somedomain/status" request. Comprises collections of `IpAddressData` and `ConnectionData` elements and also some extra data
+| `ActiveConnectionsCounter`   | an interface that contains methods for retrieving from and persisting to a storage
+| `RequestDataCollector`       | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the Java serialization facility to persist statistics data
+| `FullDataCollector`          | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the StaX API to persist statistics data (under developing)
 # Benchmark tests
