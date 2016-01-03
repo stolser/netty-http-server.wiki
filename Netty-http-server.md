@@ -47,14 +47,23 @@ Builds a pipeline for a server.
 # Package `com.stolser.nettyserver.server.data`
 Contains classes that represent the entities in the system and comprise the DAO pattern. The following is an overview of the package:  
 
-| Type name       | Description                                       
-|-----------------|---------------------------------------------------
-| `IpAddressData`   | a class that represents a unique IP that has sent at least one request to the server. The class contains all the data that is necessary for statistics purposes
-| `ConnectionData`     | a class that represents a unique connection to the server.
-| `FullStatisticsData`     | a class that represents a complete set of data that is used for generating an html page as a response to the "http://somedomain/status" request. Comprises collections of `IpAddressData` and `ConnectionData` elements and also some extra data
-| `StatisticsDataStorage`     | an interface that contains methods for retrieving from and persisting to a storage
-| `FileStatisticsStorage`     | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the Java serialization facility to persist statistics data
-| `XMLStatisticsStorage`     | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the StaX API to persist statistics data
+| Type name                  | Description                                       
+|----------------------------|---------------------------------------------------
+| `IpAddressData`            | a class that represents a unique IP that has sent at least one request to the server. The class contains all the data that is necessary for statistics purposes
+| `ConnectionData`           | a class that represents a unique connection to the server.
+| `FullStatisticsData`       | a class that represents a complete set of data that is used for generating an html page as a response to the "http://somedomain/status" request. Comprises collections of `IpAddressData` and `ConnectionData` elements and also some extra data
+| `StatisticsDataStorage`    | an interface that contains methods for retrieving from and persisting to a storage
+| `FileStatisticsStorage`    | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the Java serialization facility to persist statistics data
+| `XMLStatisticsStorage`     | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the StaX API to persist statistics data (under developing)
 
-
+## Class `IpAddressData`
+An entity class that contains info about one IP: socket address, total number of requests from this IP to the server, a list of unique requests (URIs) and time of the last connection to the server. The class contains methods to set and retrieve information.
+## Class `ConnectionData`
+An entity class that contains info about one connection: source IP address, target URI, timestamp, bytes sent, bytes received and speed.
+## Class `FullStatisticsData`
+Encapsulates the whole data that is displayed on the status page. `FileStatisticsStorage` serializes an instance of this class.
+### API and implementation details
+`update()` - accepts a `ConnectionData` instance, number of active connections at the current moment and redirect in the String form that can be null;  
+`generateHtmlContent()` - 
+`FileStatisticsStorage`
 # Benchmark tests
