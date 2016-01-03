@@ -78,10 +78,14 @@ Contains classes that are used to build a pipeline for the server. Each of them 
 |------------------------------|---------------------------------------------------
 | `RequestDataCollector`       | a first custom inbound handler in the pipeline that collects the main information about a current request. The class is used by `FullDataCollector`
 | `ActiveConnectionsCounter`   | a handler that tracks the number of active (open) connections
-| `MainHttpHandler`            | a handler that contains the main business logic. It analyses a FullHttpRequest object and decides what response should be generated. Depending on the request url its further processing can be redirected to the next handler in the pipeline
+| `MainHttpHandler`            | a handler that contains the main business logic. It analyses a FullHttpRequest object and decides what response should be generated
 | `HelloUriHandler`            | a handler that creates a response with the text "Hello World" and schedules its writing to the pipeline with a specified delay
 | `StatusUriHandler`           | a handler that using an `StatisticsDataStorage` instance retrieves statistics data and than generates a response in the form of an html page
 | `FullDataCollector`          | an unbound handler that gathers full statistics data and then persists it
 
-
+## Class `MainHttpHandler`
+Contains a business logic. It analyses the request's uri and depending on it can redirect the request for further processing to the next handler in the pipeline, such as `HelloUriHandler` or `StatusUriHandler`. By default this handler generates a simple text response "Oops! Nothing found!!!".  
+This handler does not change specified parameter <url> for the page "status" in any way. So, it should be full correct http address, like: "http://docs.oracle.com/javase/8/docs/api/index.html". Without a schema specified a request will be redirected to a page on this server. 
+## Class `FullDataCollector`
+In order to get all necessary data this handler access instances of other handlers through pipeline. 
 # Benchmark tests
