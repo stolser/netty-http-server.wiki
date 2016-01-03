@@ -101,19 +101,33 @@ Test results for the command `ab.exe -c 100 -n 10000 localhost:8080/status` for 
 Screenshot for tests.  
 ## Test number 1
 ![cmd ab.exe command](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/01%20-%20cmd%20command.png)  
+ab.exe - results:
 ![ab.exe - results](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/02%20-%20cmd%20results.png)  
+jconsole screen:  
 ![jconsole](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/03%20-%20jconsole.png)  
-![status page  - before testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/04%20-%20status%20page%20-%20before.png)  
+Status page  - before testing  
+![status page  - before testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/04%20-%20status%20page%20-%20before.png) 
+ Status page - during testing  
 ![status page - during testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/05%20-%20status%20page%20-%20during.png)  
+Status page - after testing  
 ![status page - after testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-1/06%20-%20status%20page%20-%20after.png)
 ## Test number 2
+ab.exe - results:  
 ![ab.exe - results](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-2/01%20-%20results.png)  
+jconsole screen:  
 ![jconsole](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-2/02%20-%20jconsole.png)  
-![status page - before testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-2/03%20-%20status%20-%20before.png)   
+Status page  - before testing  
+![status page - before testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-2/03%20-%20status%20-%20before.png)  
+Status page - after testing   
 ![status page - after testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-2/04%20-%20status%20-%20after.png)
 ## Test number 3
+ab.exe - results:  
 ![ab.exe - results](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-3/01%20-%20cmd%20results.png)  
+jconsole screen:  
 ![jconsole](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-3/02%20-%20jconsole.png)  
+Status page  - before testing  
 ![status page - before testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-3/03%20-%20before.png)  
+Status page - during testing  
 ![status page - during testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-3/04%20-%20during.png)  
+Status page - after testing  
 ![status page - after testing](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/test-3/05%20-%20after.png)
