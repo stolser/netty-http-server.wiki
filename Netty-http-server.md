@@ -85,7 +85,7 @@ Contains classes that are used to build a pipeline for the server. Each of them 
 
 ## Class `MainHttpHandler`
 Contains a business logic. It analyses the request's uri and depending on it can redirect the request for further processing to the next handler in the pipeline, such as `HelloUriHandler` or `StatusUriHandler`. By default this handler generates a simple text response "Oops! Nothing found!!!".  
-This handler does not change specified parameter <url> for the page "status" in any way. So, it should be full correct http address, like: "http://docs.oracle.com/javase/8/docs/api/index.html". Without a schema specified a request will be redirected to a page on this server. 
+This handler does not change specified parameter <url> for the page "status" in any way. So, it should be a full correct http address, like: "http://docs.oracle.com/javase/8/docs/api/index.html". Without a schema specified a request will be redirected to a page on this server. 
 ## Class `FullDataCollector`
 In order to get all necessary data this handler access instances of other handlers through pipeline. 
 
