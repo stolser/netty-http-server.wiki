@@ -22,8 +22,7 @@ NHS consists of four packages. The following table gives their brief description
 | `com.stolser.nettyserver.server.data`          | Entity classes for connections, ip addresses, statistics data and storage
 | `com.stolser.nettyserver.server.handlers`      | Server handlers that contain business logic
 
-# Description of the API
-## Package `com.stolser.nettyserver`
+# Package `com.stolser.nettyserver`
 Contains only one class `ServerStarter` which creates an instance of the `NettyHttpServer` class using a builder. During creation a user can specify a port number, a name of the file for storing statistics data and transport. Default values for these parameters are the following:  
 
 | Parameter       | Default value                                       
@@ -31,6 +30,31 @@ Contains only one class `ServerStarter` which creates an instance of the `NettyH
 | `port number`   | 8080
 | `file name`     | "statistics.data"
 | `transport`     | `NioServerSocketChannel.class`
+
+# Package `com.stolser.nettyserver.server`  
+Contains classes and sub-packages for the server part of the software. 
+
+## Class `NettyHttpServer`  
+Represents a server entity. Can be initialized with default parameters or custom ones.
+### API and implementation details  
+The class is an implementation of the Builder pattern.  
+`newBuilder()` - returns a builder instance that allows to customize server parameters.  
+`start()` - initializes a new server with an instance of the `HttpServerInitializer` class and makes it started. The server begins immediately to listen to a specified port (8080 by default).
+
+## Class `HttpServerInitializer`
+Builds a pipeline for a server.
+
+# Package `com.stolser.nettyserver.server.data`
+Contains classes that represent the entities in the system and comprise the DAO pattern. The following is an overview of the package:  
+
+| Type name       | Description                                       
+|-----------------|---------------------------------------------------
+| `IpAddressData`   | a class that represents a unique IP that has sent at least one request to the server. The class contains all the data that is necessary for statistics purposes
+| `ConnectionData`     | a class that represents a unique connection to the server.
+| `FullStatisticsData`     | a class that represents a complete set of data that is used for generating an html page as a response to the "http://somedomain/status" request. Comprises collections of `IpAddressData` and `ConnectionData` elements and also some extra data
+| `StatisticsDataStorage`     | an interface that contains methods for retrieving from and persisting to a storage
+| `FileStatisticsStorage`     | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the Java serialization facility to persist statistics data
+| `XMLStatisticsStorage`     | a class that implements the `StatisticsDataStorage` interface and represents a storage that uses the StaX API to persist statistics data
 
 
 # Benchmark tests
