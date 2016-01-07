@@ -96,11 +96,14 @@ The size of the "statistics.data" file increases from 2 kB to about 800 kB durin
 * the first 1000 of requests are processed in 15 seconds;  
 * the second 1000 in 55 seconds;  
 * the third 1000 in 95 seconds and so on.  
-In the project there are two handlers that access the file: FullDataCollector and StatusUriHandler classes. To achieve better performance they should be executed using separate instances of `EventExecutorGroup`. Two different approaches have been tested:  
+
+In the project there are two handlers that access the file: FullDataCollector and StatusUriHandler classes. To achieve better performance they should be executed using separate instances of `EventExecutorGroup`, otherwise the server is incapable to process such number of concurrent request and the "ab.exe" command results in an error `"apr_pollset_poll: The timeout specified has expired (70007)"`.  
+Two different approaches have been tested:  
 * using the same EventExecutorGroup instance for both FullDataCollector and StatusUriHandler handlers;  
 * using different instances for these handlers.  
-In each case tests run with different number of active threads.
-## Using the same EventExecutorGroup instance
+
+In each case tests run with different number of active threads.  
+## Using the same EventExecutorGroup instance  
 This version of the project implementation has the following features:  
 * NettyHttpServer class:  
 - EventLoopGroup group = new NioEventLoopGroup();  
