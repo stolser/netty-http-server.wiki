@@ -106,8 +106,8 @@ In each case tests run with different number of active threads.
 ## Using the same EventExecutorGroup instance  
 This version of the project implementation has the following features:  
 * NettyHttpServer class:  
-- EventLoopGroup group = new NioEventLoopGroup();  
-- bootstrap.group(group, group)...;  
+`EventLoopGroup group = new NioEventLoopGroup();  
+bootstrap.group(group, group)...;  `
 * the same EventExecutorGroup instance (with different NUMBER_OF_THREADS) for both FullDataCollector and StatusUriHandler handlers is used.
 
 | # | The total number of threads | Time taken for tests (seconds)
