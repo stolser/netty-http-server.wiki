@@ -120,14 +120,14 @@ bootstrap.group(group, group)...;  `
 Screenshot for tests.  
 ## Test number 1
 ab.exe - results:  
-
+![ab results](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/with%20one%20instance/test-1/01_ab_results.png)  
 jconsole screen:  
-
+![jconsole](https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/with%20one%20instance/test-1/02_jconsole.png)  
 ## Test number 4
 ab.exe - results:  
-
+https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/with%20one%20instance/test-4/01_ab_results.png  
 jconsole screen:  
-
+https://github.com/stolser/netty-http-server/blob/master/nettyserver/src/main/resources/images/with%20one%20instance/test-4/02_jconsole.png  
 
 ## Using different EventExecutorGroup instances  
 This version of the project implementation has the following features:  
