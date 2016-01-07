@@ -90,7 +90,9 @@ This handler does not change specified parameter <url> for the page "status" in 
 In order to get all necessary data this handler access instances of other handlers through pipeline. 
 
 # Benchmark tests
-Test results for the command `ab.exe -c 100 -n 10000 localhost:8080/status` for different number of utilized threads:
+Test results for the command `ab.exe -c 100 -n 10000 localhost:8080/status` for different number and distribution of the utilized threads.  
+The speed of processing requests depends on the size of a file used for storing statistics data (statistics.data). To provide all necessary info for the status page, we need to store the data about each unique IP address (hostname + port number) which a connection has been established with. During executing the "ab.exe" command the system uses a new port number for each request, so as a result there will be about 10 000 unique IP addresses. 
+## 
 
 | # | Number of threads | Time taken for tests (seconds)
 |---|-------------------|---------------------------------------------------
