@@ -91,7 +91,12 @@ In order to get all necessary data this handler access instances of other handle
 
 # Benchmark tests
 Test results for the command `ab.exe -c 100 -n 10000 localhost:8080/status` for different number and distribution of the utilized threads.  
-The speed of processing requests depends on the size of a file used for storing statistics data (statistics.data). To provide all necessary info for the status page, we need to store the data about each unique IP address (hostname + port number) which a connection has been established with. During executing the "ab.exe" command the system uses a new port number for each request, so as a result there will be about 10 000 unique IP addresses. 
+The speed of processing requests depends on the size of a file used for storing statistics data ("statistics.data"). To provide all necessary info for the status page, we need to store the data about each unique IP address (hostname + port number) which a connection has been established with. During executing the "ab.exe" command the system uses a new port number for each request, so as a result after executing the "ab.exe" command there will be about 10 000 unique IP addresses. Given that reading from/writing to a file are very time consuming operations and the more data in the file the more time is needed to process a request, the first requests are processed much quicker than the last ones.  
+The size of the "statistics.data" file increases from 2 kB to about 800 kB during executing the "ab.exe" command. According to this the time of processing each next 1000 of requests also increases:  
+* the first 1000 of requests are processed in 15 seconds;  
+* the second 1000 in 55 seconds;  
+* the third 1000 in 95 seconds and so on.  
+In the project there are two handlers that access the file: FullDataCollector and StatusUriHandler classes. 
 ## 
 
 | # | Number of threads | Time taken for tests (seconds)
