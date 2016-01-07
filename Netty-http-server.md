@@ -96,15 +96,50 @@ The size of the "statistics.data" file increases from 2 kB to about 800 kB durin
 * the first 1000 of requests are processed in 15 seconds;  
 * the second 1000 in 55 seconds;  
 * the third 1000 in 95 seconds and so on.  
-In the project there are two handlers that access the file: FullDataCollector and StatusUriHandler classes. 
-## 
+In the project there are two handlers that access the file: FullDataCollector and StatusUriHandler classes. To achieve better performance they should be executed using separate instances of `EventExecutorGroup`. Two different approaches have been tested:  
+* using the same EventExecutorGroup instance for both FullDataCollector and StatusUriHandler handlers;  
+* using different instances for these handlers.  
+In each case tests run with different number of active threads.
+## Using the same EventExecutorGroup instance
+This version of the project implementation has the following features:  
+* NettyHttpServer class:  
+- EventLoopGroup group = new NioEventLoopGroup();  
+- bootstrap.group(group, group)...;  
+* the same EventExecutorGroup instance (with different NUMBER_OF_THREADS) for both FullDataCollector and StatusUriHandler handlers is used.
 
-| # | Number of threads | Time taken for tests (seconds)
-|---|-------------------|---------------------------------------------------
-| 1 | 128               | 2 606
-| 2 | 328               | 2 034
-| 3 | 416               | 1977
-| 4 | 816               | 2112
+| # | The total number of threads | Time taken for tests (seconds)
+|---|-----------------------------|---------------------------------------------------
+| 1 | 115                         | failed
+| 2 | 168                         | failed
+| 3 | 218                         | 2 570
+| 4 | 316                         | 2 369
+
+Screenshot for tests.  
+## Test number 1
+ab.exe - results:  
+
+jconsole screen:  
+
+## Test number 4
+ab.exe - results:  
+
+jconsole screen:  
+
+
+## Using different EventExecutorGroup instances  
+This version of the project implementation has the following features:  
+* NettyHttpServer class:  
+- EventLoopGroup bossGroup = new NioEventLoopGroup();  
+- EventLoopGroup workerGroup = new NioEventLoopGroup();  
+- bootstrap.group(bossGroup, workerGroup) ...  ; 
+* each handler (FullDataCollector and StatusUriHandler) uses each own an EventExecutorGroup instance.
+
+| # | The total number of threads | Time taken for tests (seconds)
+|---|-----------------------------|---------------------------------------------------
+| 1 | 128                         | 2 606
+| 2 | 328                         | 2 034
+| 3 | 416                         | 1 977
+| 4 | 816                         | 2 112
 
 Screenshot for tests.  
 ## Test number 1
