@@ -132,9 +132,9 @@ jconsole screen:
 ## Using different EventExecutorGroup instances  
 This version of the project implementation has the following features:  
 * NettyHttpServer class:  
-- EventLoopGroup bossGroup = new NioEventLoopGroup();  
-- EventLoopGroup workerGroup = new NioEventLoopGroup();  
-- bootstrap.group(bossGroup, workerGroup) ...  ; 
+`EventLoopGroup bossGroup = new NioEventLoopGroup();`  
+`EventLoopGroup workerGroup = new NioEventLoopGroup();`  
+`bootstrap.group(bossGroup, workerGroup) ...  ;`  
 * each handler (FullDataCollector and StatusUriHandler) uses each own an EventExecutorGroup instance.
 
 | # | The total number of threads | Time taken for tests (seconds)
