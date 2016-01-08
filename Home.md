@@ -1,1 +1,1 @@
-Welcome to the netty-http-server wiki!
+This documentation describes functionality, architecture, and features in the major "Netty http server"(NHS) release.
