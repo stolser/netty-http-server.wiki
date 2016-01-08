@@ -1,5 +1,4 @@
-This page describes functionality, architecture, and features in the major "Netty http server"(NHS) release.
-# General description
+# Description of the functionality
 NHS is a http-server implemented using [Netty framework](http://netty.io/). It has the following functionality:  
 1. For the request `"http://somedomain/hello"` a text response "Hello World" with 10 second delay is generated and sent.  
 2. For the request `"http://somedomain/redirect"` the server redirects to the default url `"http://example.com/"`.  
